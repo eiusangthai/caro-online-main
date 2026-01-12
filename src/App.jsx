@@ -35,7 +35,7 @@ const IconO = () => (
 const App = () => {
   // State quản lý màn hình và game
   const [screen, setScreen] = useState("home"); // 'home' | 'game'
-  const [mode, setMode] = useState("pvc"); // 'pvc': Máy | 'pvp': Bạn
+  const [mode, setMode] = useState("pvc"); // 'pvc': Sang | 'pvp': Bạn
   const [board, setBoard] = useState(Array(BOARD_SIZE * BOARD_SIZE).fill(null));
   const [isXNext, setIsXNext] = useState(true);
   const [winnerInfo, setWinnerInfo] = useState(null);
@@ -101,8 +101,8 @@ const App = () => {
   if (screen === "home") {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center font-sans p-4 select-none">
-        <h1 className="text-5xl md:text-6xl font-black text-slate-800 mb-2 tracking-tighter">CARO PRO</h1>
-        <p className="text-slate-500 mb-10 text-lg">Thử thách trí tuệ 20x20</p>
+        <h1 className="text-5xl md:text-6xl font-black text-slate-800 mb-2 tracking-tighter">CARO VỚI THÀNH SANG NÈ</h1>
+        <p className="text-slate-500 mb-10 text-lg">Khó thắng tôi lắm đó :))</p>
 
         <div className="flex flex-col gap-4 w-full max-w-xs">
           <button
@@ -112,7 +112,7 @@ const App = () => {
             }}
             className="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white py-5 rounded-2xl text-xl font-bold shadow-lg transition-transform"
           >
-            Đấu với Máy 🤖
+            Đấu với Sang 🔥
           </button>
           <button
             onClick={() => {
@@ -135,12 +135,12 @@ const App = () => {
   let statusColor = "text-slate-700";
 
   if (winnerInfo) {
-    statusText = winnerInfo.winner === "X" ? "BẠN ĐÃ THẮNG!" : "MÁY ĐÃ THẮNG!";
+    statusText = winnerInfo.winner === "X" ? "BẠN ĐÃ THẮNG!" : "SANG ĐÃ THẮNG!";
     if (mode === "pvp") statusText = `${winnerInfo.winner === "X" ? "X" : "O"} CHIẾN THẮNG!`;
     statusColor = "text-green-600 animate-bounce"; // Nhảy nhảy khi thắng
   } else {
     if (mode === "pvc") {
-      statusText = isXNext ? "Lượt của bạn (X)" : "Máy đang tính...";
+      statusText = isXNext ? "Lượt của bạn (X)" : "Sang đang tính...";
     } else {
       statusText = isXNext ? "Lượt người chơi X" : "Lượt người chơi O";
     }
@@ -188,7 +188,7 @@ const App = () => {
                   ${!cell && !winnerInfo ? "cursor-pointer active:bg-slate-100" : ""} 
                   ${isWinningCell ? "bg-yellow-300" : "bg-white"}
                 `}
-                // active:bg-slate-100: Chỉ đổi màu nền nhẹ khi bấm, KHÔNG thay đổi kích thước
+              // active:bg-slate-100: Chỉ đổi màu nền nhẹ khi bấm, KHÔNG thay đổi kích thước
               >
                 {/* Render X hoặc O */}
                 {/* p-[5%] để icon to sát viền nhưng không bị cắt */}
