@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://username.github.io/my-website",
+  "homepage": "https://eiusangthai.github.io/caro-online-main",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
